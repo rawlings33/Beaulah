@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beulah — Find Your Place</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">BEULAH<span>.</span></div>
+    <nav>
+      <a href="#">Buy</a>
+      <a href="#">Rent</a>
+      <a href="#">Agents</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="login-btn">Log in</button>
+      <button class="post-btn">List a Property</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR NEXT HOME STARTS HERE</span>
+        <h1>Find a place<br>to <span>belong.</span></h1>
+        <p>Discover properties for sale and rent across Nigeria.
+           Your next home, land or investment is closer than you think.</p>
+
+        <div class="search-box">
+          <input id="location" type="text" placeholder="Where are you looking?">
+          <select id="purpose">
+            <option value="all">Buy or Rent</option>
+            <option value="sale">For Sale</option>
+            <option value="rent">For Rent</option>
+          </select>
+          <button id="searchBtn">Search Properties</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="properties">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE BEULAH</span>
+          <h2>Discover properties</h2>
+        </div>
+        <a href="#">View all properties →</a>
+      </div>
+
+      <div class="property-grid" id="propertyGrid">
+        <div class="empty-state">
+          <h3>Your next property awaits</h3>
+          <p>Property listings will appear here as they become available.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="advertise">
+      <div>
+        <span class="eyebrow">FOR AGENTS & OWNERS</span>
+        <h2>Have a property to list?</h2>
+        <p>Connect your properties with people looking for their next home or investment.</p>
+      </div>
+      <button class="post-btn">Advertise with Beulah</button>
+    </section>
+  </main>
+
+<section class="auth-section" id="account">
+  <div class="auth-card">
+
+    <h2 id="auth-heading">Create your Beulah account</h2>
+    <p id="auth-description">
+      Join Beulah to find or advertise properties.
+    </p>
+
+    <div class="auth-tabs">
+      <button type="button" id="show-register" class="active">
+        Register
+      </button>
+      <button type="button" id="show-login">
+        Login
+      </button>
+    </div>
+
+    <form id="register-form">
+
+      <label>Full name</label>
+      <input id="full-name" type="text" required placeholder="Your full name">
+
+      <label>Email address</label>
+      <input id="register-email" type="email" required placeholder="Your email">
+
+      <label>Phone number</label>
+      <input id="phone" type="tel" required placeholder="e.g. 08012345678">
+
+      <label>Password</label>
+      <input id="register-password" type="password" minlength="8" required placeholder="At least 8 characters">
+
+      <label>What do you want to do on Beulah?</label>
+      <select id="account-type" required>
+        <option value="buyer">Find a property (Buy or Rent)</option>
+        <option value="advertiser">Advertise properties</option>
+      </select>
+
+      <div id="advertiser-options" hidden>
+        <label>Advertiser category</label>
+        <select id="advertiser-type">
+          <option value="agent">Real estate agent</option>
+          <option value="owner">Property owner</option>
+          <option value="developer">Property developer</option>
+        </select>
+      </div>
+
+      <button type="submit" class="auth-submit">
+        Create account
+      </button>
+    </form>
+
+    <form id="login-form" hidden>
+
+      <label>Email address</label>
+      <input id="login-email" type="email" required placeholder="Your email">
+
+      <label>Password</label>
+      <input id="login-password" type="password" required placeholder="Your password">
+
+      <button type="submit" class="auth-submit">
+        Login
+      </button>
+    </form>
+
+    <p id="auth-message" role="status"></p>
+
+  </div>
+</section>
+
+<section id="dashboard" hidden>
+  <div class="dashboard-container">
+
+    <div class="dashboard-header">
+      <div>
+        <h2 id="dashboard-title">Welcome to Beulah</h2>
+        <p id="dashboard-user"></p>
+      </div>
+      <button id="logout-button" type="button">Logout</button>
+    </div>
+
+    <!-- BUYER DASHBOARD -->
+    <div id="buyer-dashboard" hidden>
+      <h3>Your Property Dashboard</h3>
+      <p>Find your next home or investment.</p>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h4>Find Properties</h4>
+          <p>Explore properties available for sale or rent.</p>
+          <button type="button" onclick="window.location.href='#properties'">
+            Browse Properties
+          </button>
+        </div>
+
+        <div class="dashboard-card">
+          <h4>Saved Properties</h4>
+          <p>Keep track of properties you are interested in.</p>
+          <button type="button" disabled>Coming soon</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h4>My Enquiries</h4>
+          <p>View messages and enquiries sent to advertisers.</p>
+          <button type="button" disabled>Coming soon</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVERTISER DASHBOARD -->
+    <div id="advertiser-dashboard" hidden>
+      <h3>Your Advertiser Dashboard</h3>
+      <p>Manage your properties and reach potential clients.</p>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h4>Add a Property</h4>
+          <p>Create a new property listing.</p>
+          <button type="button" id="add-property-button">
+            Add Property
+          </button>
+        </div>
+
+        <div class="dashboard-card">
+          <h4>My Listings</h4>
+          <p>View and manage your advertised properties.</p>
+          <button type="button" disabled>Coming soon</button>
+        </div>
+
+        <div class="dashboard-card">
+          <h4>Enquiries</h4>
+          <p>See enquiries from interested buyers and renters.</p>
+          <button type="button" disabled>Coming soon</button>
+        </div>
+      </div>
+    </div>
+    
+<div id="property-form-section" hidden>
+  <h3>List a New Property</h3>
+
+  <form id="property-form">
+
+    <label>Property Title</label>
+    <input id="property-title" type="text"
+      placeholder="e.g. Modern 3-bedroom apartment" required>
+
+    <label>Property Description</label>
+    <textarea id="property-description"
+      placeholder="Describe the property..." required></textarea>
+      
+<label>Property Photographs</label>
+<input
+  type="file"
+  id="property-photos"
+  accept="image/jpeg,image/png,image/webp"
+  multiple
+  onchange="document.getElementById('photo-preview').textContent = 'Files detected: ' + this.files.length"
+>
+
+<p>Upload up to 10 photographs. Maximum 5 MB each.</p>
+
+<div id="photo-preview"></div>
+
+
+    <label>Listing Type</label>
+    <select id="property-listing-type" required>
+      <option value="rent">For Rent</option>
+      <option value="sale">For Sale</option>
+    </select>
+
+    <label>Property Type</label>
+    <select id="property-type" required>
+      <option value="house">House</option>
+      <option value="apartment">Apartment</option>
+      <option value="land">Land</option>
+      <option value="commercial">Commercial Property</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label>Price (₦)</label>
+    <input id="property-price" type="number"
+      min="1" step="0.01" placeholder="Enter price" required>
+
+    <label>State</label>
+    <input id="property-state" type="text"
+      placeholder="e.g. Delta State" required>
+
+    <label>City</label>
+    <input id="property-city" type="text"
+      placeholder="e.g. Warri" required>
+
+    <label>Area / Neighbourhood</label>
+    <input id="property-area" type="text"
+      placeholder="e.g. Effurun">
+
+    <label>Number of Bedrooms</label>
+    <input id="property-bedrooms" type="number" min="0" value="0">
+
+    <label>Number of Bathrooms</label>
+    <input id="property-bathrooms" type="number" min="0" value="0">
+
+    <button type="submit" class="auth-submit">
+      Submit Property
+    </button>
+
+    <button type="button" id="cancel-property"
+      class="auth-submit">
+      Cancel
+    </button>
+
+    <p id="property-message" role="status"></p>
+
+  </form>
+</div>
+
+
+  </div>
+</section>
+
+
+  <footer>
+    <div class="logo">BEULAH<span>.</span></div>
+    <p>Find your place.</p>
+    <small>© 2026 Beulah. A Nigerian property marketplace.</small>
+  </footer>
+
+ <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
