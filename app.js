@@ -341,7 +341,7 @@ propertyForm.addEventListener("submit", async (event) => {
   }
 
   propertyMessage.textContent =
-    "Property and photographs submitted successfully! Awaiting review.";
+    "Property and photographs published successfully!";
 
   propertyForm.reset();
   photoPreview.innerHTML = "";
