@@ -284,7 +284,7 @@ propertyForm.addEventListener("submit", async (event) => {
     area: document.getElementById("property-area").value.trim(),
     bedrooms: Number(document.getElementById("property-bedrooms").value),
     bathrooms: Number(document.getElementById("property-bathrooms").value),
-    status: "pending"
+    status: "active"
   };
 
   const { data: savedProperty, error: propertyError } =
