@@ -347,4 +347,96 @@ propertyForm.addEventListener("submit", async (event) => {
   photoPreview.innerHTML = "";
 });
 
+// ===================================
+// PUBLIC PROPERTY DISPLAY SYSTEM
+// ===================================
+
+async function loadProperties() {
+  const propertyGrid = document.getElementById("propertyGrid");
+
+  propertyGrid.textContent = "Loading properties...";
+
+  const { data: properties, error } = await supabaseClient
+    .from("properties")
+    .select("*")
+    .eq("status", "active");
+
+  if (error) {
+    propertyGrid.textContent =
+      "Unable to load properties: " + error.message;
+    return;
+  }
+
+  if (!properties || properties.length === 0) {
+    propertyGrid.textContent =
+      "No properties are currently available.";
+    return;
+  }
+
+  // Retrieve photographs for these properties
+  const propertyIds = properties.map(property => property.id);
+
+  const { data: images, error: imageError } = await supabaseClient
+    .from("property_images")
+    .select("property_id, image_url")
+    .in("property_id", propertyIds);
+
+  if (imageError) {
+    console.error("Image loading error:", imageError.message);
+  }
+
+  propertyGrid.innerHTML = "";
+
+  properties.forEach(property => {
+    const card = document.createElement("div");
+    card.className = "property-card";
+
+    const imageRecord = (images || []).find(
+      image => image.property_id === property.id
+    );
+
+    if (imageRecord) {
+      const image = document.createElement("img");
+      image.src = imageRecord.image_url;
+      image.alt = property.title;
+      image.className = "property-card-image";
+      card.appendChild(image);
+    }
+
+    const details = document.createElement("div");
+    details.className = "property-card-details";
+
+    const title = document.createElement("h3");
+    title.textContent = property.title;
+
+    const price = document.createElement("p");
+    price.textContent = new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: "NGN",
+      maximumFractionDigits: 0
+    }).format(property.price);
+
+    const location = document.createElement("p");
+    location.textContent =
+      [property.area, property.city, property.state]
+        .filter(Boolean)
+        .join(", ");
+
+    const type = document.createElement("p");
+    type.textContent =
+      property.listing_type === "rent" ? "For Rent" : "For Sale";
+
+    details.appendChild(title);
+    details.appendChild(price);
+    details.appendChild(location);
+    details.appendChild(type);
+
+    card.appendChild(details);
+    propertyGrid.appendChild(card);
+  });
+}
+
+// Load properties when the homepage opens
+loadProperties();
+
   
