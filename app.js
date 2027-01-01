@@ -357,9 +357,18 @@ async function loadProperties() {
   propertyGrid.textContent = "Loading properties...";
 
   const { data: properties, error } = await supabaseClient
-    .from("properties")
-    .select("*")
-    .eq("status", "active");
+  .from("properties")
+  .select(`
+    *,
+    advertiser:profiles!properties_advertiser_id_fkey (
+      id,
+      full_name,
+      phone,
+      account_type,
+      advertiser_type
+    )
+  `)
+  .eq("status", "active");
 
   if (error) {
     propertyGrid.textContent =
