@@ -452,6 +452,7 @@ async function loadProperties() {
 loadProperties();
 
   
+
 // ===================================
 // PROPERTY CAROUSEL NAVIGATION
 // ===================================
@@ -462,12 +463,80 @@ const nextProperties = document.getElementById("nextProperties");
 
 if (propertyGrid && previousProperties && nextProperties) {
 
+  function getScrollAmount() {
+    const firstCard = propertyGrid.querySelector(".property-card");
+
+    if (!firstCard) return 300;
+
+    const gap = parseFloat(
+      getComputedStyle(propertyGrid).columnGap
+    ) || 0;
+
+    return firstCard.getBoundingClientRect().width + gap;
+  }
+
+  function moveCarousel(direction) {
+    const amount = getScrollAmount();
+
+    if (direction === "next") {
+      const atEnd =
+        propertyGrid.scrollLeft + propertyGrid.clientWidth
+        >= propertyGrid.scrollWidth - 5;
+
+      if (atEnd) {
+        propertyGrid.scrollTo({
+          left: 0,
+          behavior: "smooth"
+        });
+      } else {
+        propertyGrid.scrollBy({
+          left: amount,
+          behavior: "smooth"
+        });
+      }
+
+    } else {
+      const atStart = propertyGrid.scrollLeft <= 5;
+
+      if (atStart) {
+        propertyGrid.scrollTo({
+          left: propertyGrid.scrollWidth,
+          behavior: "smooth"
+        });
+      } else {
+        propertyGrid.scrollBy({
+          left: -amount,
+          behavior: "smooth"
+        });
+      }
+    }
+  }
+
+  let carouselTimer;
+
+  function startAutoSlide() {
+    clearInterval(carouselTimer);
+
+    carouselTimer = setInterval(() => {
+      if (propertyGrid.scrollWidth > propertyGrid.clientWidth) {
+        moveCarousel("next");
+      }
+    }, 3000);
+  }
+
   previousProperties.addEventListener("click", () => {
-    propertyGrid.scrollBy({
-      left: -300,
-      behavior: "smooth"
-    });
+    moveCarousel("previous");
+    startAutoSlide();
   });
+
+  nextProperties.addEventListener("click", () => {
+    moveCarousel("next");
+    startAutoSlide();
+  });
+
+  startAutoSlide();
+}
+
 
   nextProperties.addEventListener("click", () => {
     propertyGrid.scrollBy({
