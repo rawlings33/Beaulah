@@ -390,6 +390,9 @@ async function loadProperties() {
   properties.forEach(property => {
     const card = document.createElement("div");
     card.className = "property-card";
+    card.addEventListener("click", () => {
+  openPropertyDetails(property);
+});
 
     const imageRecord = (images || []).find(
       image => image.property_id === property.id
