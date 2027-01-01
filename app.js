@@ -440,3 +440,29 @@ async function loadProperties() {
 loadProperties();
 
   
+// ===================================
+// PROPERTY CAROUSEL NAVIGATION
+// ===================================
+
+const propertyGrid = document.getElementById("propertyGrid");
+const previousProperties = document.getElementById("previousProperties");
+const nextProperties = document.getElementById("nextProperties");
+
+if (propertyGrid && previousProperties && nextProperties) {
+
+  previousProperties.addEventListener("click", () => {
+    propertyGrid.scrollBy({
+      left: -300,
+      behavior: "smooth"
+    });
+  });
+
+  nextProperties.addEventListener("click", () => {
+    propertyGrid.scrollBy({
+      left: 300,
+      behavior: "smooth"
+    });
+  });
+
+}
+
