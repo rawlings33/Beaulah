@@ -531,3 +531,25 @@ footer small {
   object-fit: cover;
   border-radius: 7px;
 }
+.carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.carousel-controls button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--green);
+  background: white;
+  color: var(--green);
+  font-size: 22px;
+  border-radius: 50%;
+}
+
+.carousel-controls button:hover {
+  background: var(--green);
+  color: white;
+}
