@@ -478,3 +478,165 @@ if (propertyGrid && previousProperties && nextProperties) {
 
 }
 
+// ===================================
+// PROPERTY DETAILS SYSTEM
+// ===================================
+
+async function openPropertyDetails(property) {
+  const detailsSection = document.getElementById("property-details");
+  const browseSection = document.querySelector(".properties");
+  const detailsContent = document.getElementById("property-details-content");
+
+  if (!detailsSection || !detailsContent) return;
+
+  browseSection.style.display = "none";
+  detailsSection.style.display = "block";
+
+  detailsContent.textContent = "Loading property details...";
+
+  // Get advertiser information
+  let advertiser = property.advertiser;
+
+  if (!advertiser && property.advertiser_id) {
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("id, full_name, phone, account_type, advertiser_type")
+      .eq("id", property.advertiser_id)
+      .maybeSingle();
+
+    if (!error) {
+      advertiser = data;
+    }
+  }
+
+  // Get property photographs
+  const { data: images } = await supabaseClient
+    .from("property_images")
+    .select("image_url")
+    .eq("property_id", property.id);
+
+  detailsContent.innerHTML = "";
+
+  // Property title
+  const title = document.createElement("h1");
+  title.textContent = property.title;
+  detailsContent.appendChild(title);
+
+  // Property photographs
+  const gallery = document.createElement("div");
+  gallery.className = "property-detail-gallery";
+
+  (images || []).forEach(record => {
+    const image = document.createElement("img");
+    image.src = record.image_url;
+    image.alt = property.title;
+    image.className = "property-detail-image";
+    gallery.appendChild(image);
+  });
+
+  detailsContent.appendChild(gallery);
+
+  // Price
+  const price = document.createElement("h2");
+  price.textContent = new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 0
+  }).format(Number(property.price) || 0);
+
+  detailsContent.appendChild(price);
+
+  // Location
+  const location = document.createElement("p");
+  location.textContent = [
+    property.area,
+    property.city,
+    property.state
+  ].filter(Boolean).join(", ");
+
+  detailsContent.appendChild(location);
+
+  // Listing type
+  const listingType = document.createElement("p");
+  listingType.textContent =
+    property.listing_type === "rent" ? "For Rent" : "For Sale";
+
+  detailsContent.appendChild(listingType);
+
+  // Description
+  const descriptionHeading = document.createElement("h3");
+  descriptionHeading.textContent = "Property Description";
+  detailsContent.appendChild(descriptionHeading);
+
+  const description = document.createElement("p");
+  description.textContent = property.description || "No description provided.";
+  detailsContent.appendChild(description);
+
+  // Advertiser information
+  const advertiserSection = document.createElement("div");
+  advertiserSection.className = "advertiser-details";
+
+  const advertiserHeading = document.createElement("h3");
+  advertiserHeading.textContent = "Contact Advertiser";
+  advertiserSection.appendChild(advertiserHeading);
+
+  const advertiserName = document.createElement("p");
+  advertiserName.textContent = advertiser?.full_name || "Advertiser";
+  advertiserSection.appendChild(advertiserName);
+
+  const advertiserType = document.createElement("p");
+  advertiserType.textContent = advertiser?.advertiser_type || "Property Advertiser";
+  advertiserSection.appendChild(advertiserType);
+
+  if (advertiser?.phone) {
+    const phone = String(advertiser.phone);
+    const phoneLink = document.createElement("a");
+
+    phoneLink.href = "tel:" + phone.replace(/[^\d+]/g, "");
+    phoneLink.textContent = "Call Advertiser";
+    phoneLink.className = "contact-button";
+
+    advertiserSection.appendChild(phoneLink);
+
+    // Nigerian WhatsApp number formatting
+    let whatsappNumber = phone.replace(/\D/g, "");
+
+    if (whatsappNumber.startsWith("0")) {
+      whatsappNumber = "234" + whatsappNumber.slice(1);
+    } else if (!whatsappNumber.startsWith("234")) {
+      whatsappNumber = "234" + whatsappNumber;
+    }
+
+    const whatsappLink = document.createElement("a");
+    whatsappLink.href = "https://wa.me/" + whatsappNumber;
+    whatsappLink.target = "_blank";
+    whatsappLink.rel = "noopener noreferrer";
+    whatsappLink.textContent = "Chat on WhatsApp";
+    whatsappLink.className = "whatsapp-button";
+
+    advertiserSection.appendChild(whatsappLink);
+
+  } else {
+    const unavailable = document.createElement("p");
+    unavailable.textContent = "Advertiser contact information is unavailable.";
+    advertiserSection.appendChild(unavailable);
+  }
+
+  detailsContent.appendChild(advertiserSection);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+// Return to property listings
+const backToProperties = document.getElementById("back-to-properties");
+
+if (backToProperties) {
+  backToProperties.addEventListener("click", () => {
+    document.getElementById("property-details").style.display = "none";
+    document.querySelector(".properties").style.display = "block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
