@@ -316,8 +316,17 @@ footer small {
   }
 
   .property-grid {
-    grid-template-columns: 1fr;
-  }
+  gap: 14px;
+  padding-bottom: 15px;
+}
+
+.property-card {
+  flex: 0 0 250px;
+}
+
+.property-card-image {
+  height: 165px;
+}
 
   .advertise {
     margin: 0 5% 50px;
